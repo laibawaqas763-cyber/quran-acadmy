@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore comprehensive Quran courses at Quran Academy. Beginner to Advanced levels.">
+    <title>Course Directory | Quran Academy</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-book-quran"></i> Quran Academy
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="courses.html" class="nav-link active">Courses</a></li>
+                <li><a href="instructors.html" class="nav-link">Instructors</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <div class="lang-switcher text-sm" onclick="toggleLanguage()">
+                    <i class="fa-solid fa-globe"></i> <span id="current-lang">EN</span>
+                </div>
+                <div class="nav-links">
+                    <a href="login.html" class="btn btn-outline">Log In</a>
+                    <a href="register.html" class="btn btn-primary">Enroll Now</a>
+                </div>
+                <button class="mobile-menu-btn text-primary">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="py-16" style="background-color: var(--color-primary-dark); color: white;">
+        <div class="container text-center">
+            <h1 class="text-5xl font-serif mb-4" style="color: white;">Course Directory</h1>
+            <p class="text-lg text-secondary-light">Find the perfect path for your Quranic journey.</p>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="py-16">
+        <div class="container">
+            
+            <!-- Filters & Search -->
+            <div class="flex justify-between items-center mb-12 md-flex-col gap-4">
+                <div class="flex gap-2 flex-wrap">
+                    <button class="btn btn-primary filter-btn" data-filter="all">All Courses</button>
+                    <button class="btn btn-outline filter-btn" data-filter="beginner">Beginner</button>
+                    <button class="btn btn-outline filter-btn" data-filter="intermediate">Intermediate</button>
+                    <button class="btn btn-outline filter-btn" data-filter="advanced">Advanced</button>
+                </div>
+                <div style="min-width: 300px;">
+                    <div class="form-control flex items-center gap-2">
+                        <i class="fa-solid fa-search text-light"></i>
+                        <input type="text" placeholder="Search courses, topics, instructors..." style="border: none; outline: none; width: 100%; background: transparent;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="grid grid-cols-3">
+                <!-- Beginner Course 1 -->
+                <div class="card hover-scale course-card-item animate-fade-in" data-category="beginner">
+                    <div style="height: 200px; background-color: var(--color-primary-light); position: relative;" class="flex items-center justify-center text-inverse">
+                        <i class="fa-solid fa-book-open text-5xl"></i>
+                        <span class="badge badge-secondary" style="position: absolute; top: 1rem; right: 1rem;">Beginner</span>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 class="text-xl mb-2">Quran Reading Basics (Noorani Qaida)</h3>
+                        <p class="text-sm text-light mb-4">Perfect for absolute beginners. Learn the Arabic alphabet, pronunciation, and basic reading rules.</p>
+                        <div class="flex items-center gap-2 mb-4 text-sm text-light">
+                            <i class="fa-solid fa-user-tie"></i> Ustadh Ahmed
+                            <span style="margin: 0 0.5rem;">|</span>
+                            <i class="fa-solid fa-clock"></i> 3 Months
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">$49 / mo</span>
+                            <a href="course-details.html" class="btn btn-outline text-sm">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beginner Course 2 -->
+                <div class="card hover-scale course-card-item animate-fade-in delay-100" data-category="beginner">
+                    <div style="height: 200px; background-color: var(--color-primary-light); position: relative;" class="flex items-center justify-center text-inverse">
+                        <i class="fa-solid fa-child text-5xl"></i>
+                        <span class="badge badge-secondary" style="position: absolute; top: 1rem; right: 1rem;">Beginner</span>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 class="text-xl mb-2">Quran for Kids</h3>
+                        <p class="text-sm text-light mb-4">Engaging, fun, and interactive Quran lessons tailored specifically for children ages 5-12.</p>
+                        <div class="flex items-center gap-2 mb-4 text-sm text-light">
+                            <i class="fa-solid fa-user-tie"></i> Ustadha Fatima
+                            <span style="margin: 0 0.5rem;">|</span>
+                            <i class="fa-solid fa-clock"></i> Ongoing
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">$40 / mo</span>
+                            <a href="course-details.html" class="btn btn-outline text-sm">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Intermediate Course 1 -->
+                <div class="card hover-scale course-card-item animate-fade-in delay-200" data-category="intermediate">
+                    <div style="height: 200px; background-color: var(--color-primary); position: relative;" class="flex items-center justify-center text-inverse">
+                        <i class="fa-solid fa-microphone text-5xl"></i>
+                        <span class="badge badge-secondary" style="position: absolute; top: 1rem; right: 1rem; background-color: rgba(255,255,255,0.2); color: white;">Intermediate</span>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 class="text-xl mb-2">Tajweed Intensive</h3>
+                        <p class="text-sm text-light mb-4">Master the rules of recitation. Improve your pronunciation and fluency with expert guidance.</p>
+                        <div class="flex items-center gap-2 mb-4 text-sm text-light">
+                            <i class="fa-solid fa-user-tie"></i> Sheikh Omar
+                            <span style="margin: 0 0.5rem;">|</span>
+                            <i class="fa-solid fa-clock"></i> 6 Months
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">$69 / mo</span>
+                            <a href="course-details.html" class="btn btn-outline text-sm">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Intermediate Course 2 -->
+                <div class="card hover-scale course-card-item animate-fade-in" data-category="intermediate">
+                    <div style="height: 200px; background-color: var(--color-primary); position: relative;" class="flex items-center justify-center text-inverse">
+                        <i class="fa-solid fa-memory text-5xl"></i>
+                        <span class="badge badge-secondary" style="position: absolute; top: 1rem; right: 1rem; background-color: rgba(255,255,255,0.2); color: white;">Intermediate</span>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 class="text-xl mb-2">Hifz Program (Memorization)</h3>
+                        <p class="text-sm text-light mb-4">Structured memorization techniques with regular revision and tracking for dedicated students.</p>
+                        <div class="flex items-center gap-2 mb-4 text-sm text-light">
+                            <i class="fa-solid fa-user-tie"></i> Sheikh Abdullah
+                            <span style="margin: 0 0.5rem;">|</span>
+                            <i class="fa-solid fa-clock"></i> 1-3 Years
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">$75 / mo</span>
+                            <a href="course-details.html" class="btn btn-outline text-sm">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Course 1 -->
+                <div class="card hover-scale course-card-item animate-fade-in delay-100" data-category="advanced">
+                    <div style="height: 200px; background-color: var(--color-primary-dark); position: relative;" class="flex items-center justify-center text-inverse">
+                        <i class="fa-solid fa-language text-5xl"></i>
+                        <span class="badge badge-secondary" style="position: absolute; top: 1rem; right: 1rem;">Advanced</span>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 class="text-xl mb-2">Quranic Arabic (Linguistics)</h3>
+                        <p class="text-sm text-light mb-4">Understand the precise meaning of words, grammar (Nahw), and morphology (Sarf) of the Quran.</p>
+                        <div class="flex items-center gap-2 mb-4 text-sm text-light">
+                            <i class="fa-solid fa-user-tie"></i> Dr. Zainab
+                            <span style="margin: 0 0.5rem;">|</span>
+                            <i class="fa-solid fa-clock"></i> 1 Year
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">$89 / mo</span>
+                            <a href="course-details.html" class="btn btn-outline text-sm">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Course 2 -->
+                <div class="card hover-scale course-card-item animate-fade-in delay-200" data-category="advanced">
+                    <div style="height: 200px; background-color: var(--color-primary-dark); position: relative;" class="flex items-center justify-center text-inverse">
+                        <i class="fa-solid fa-book-journal-whills text-5xl"></i>
+                        <span class="badge badge-secondary" style="position: absolute; top: 1rem; right: 1rem;">Advanced</span>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 class="text-xl mb-2">Tafseer & Hadith Integration</h3>
+                        <p class="text-sm text-light mb-4">Dive deep into the meanings of the Quran and understand the context using authentic Hadith.</p>
+                        <div class="flex items-center gap-2 mb-4 text-sm text-light">
+                            <i class="fa-solid fa-user-tie"></i> Mufti Ali
+                            <span style="margin: 0 0.5rem;">|</span>
+                            <i class="fa-solid fa-clock"></i> 1 Year
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">$99 / mo</span>
+                            <a href="course-details.html" class="btn btn-outline text-sm">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="text-sm" style="color: rgba(255,255,255,0.7);">&copy; 2026 Quran Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

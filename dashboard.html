@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Quran Academy</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: calc(100vh - 80px);
+        }
+        .sidebar {
+            background-color: var(--color-surface);
+            border-right: 1px solid #E5E7EB;
+            padding: 2rem 1rem;
+        }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            color: var(--color-text-light);
+            transition: all var(--transition-fast);
+            margin-bottom: 0.5rem;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background-color: rgba(18, 74, 59, 0.1);
+            color: var(--color-primary);
+            font-weight: 500;
+        }
+        .main-content {
+            padding: 2rem;
+            background-color: var(--color-background);
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            background-color: #000;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        .video-container i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 4rem;
+            opacity: 0.8;
+            cursor: pointer;
+        }
+        .chat-box {
+            border: 1px solid #E5E7EB;
+            border-radius: var(--radius-md);
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-surface);
+        }
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+        .chat-input {
+            border-top: 1px solid #E5E7EB;
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none; /* simple mobile hide for mock */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-book-quran"></i> Quran Academy
+            </a>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--color-primary); color: white; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span class="font-bold">John Doe</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3 class="text-sm text-light mb-4 px-4 uppercase tracking-wider">Learning Menu</h3>
+            <nav>
+                <a href="#" class="sidebar-link" onclick="switchTab('overview')"><i class="fa-solid fa-house"></i> Overview</a>
+                <a href="#" class="sidebar-link active" onclick="switchTab('classroom')"><i class="fa-solid fa-video"></i> Live Classroom</a>
+                <a href="#" class="sidebar-link" onclick="switchTab('recordings')"><i class="fa-solid fa-film"></i> Recordings</a>
+                <a href="#" class="sidebar-link" onclick="switchTab('forum')"><i class="fa-solid fa-comments"></i> Discussion Forum</a>
+                <a href="#" class="sidebar-link" onclick="switchTab('resources')"><i class="fa-solid fa-folder-open"></i> Resources</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <span class="badge badge-error mb-2 animate-pulse"><i class="fa-solid fa-circle text-xs mr-1"></i> LIVE</span>
+                    <h1 class="text-3xl font-serif">Tajweed Intensive - Session 4</h1>
+                    <p class="text-light">Instructor: Sheikh Omar Al-Faruq</p>
+                </div>
+                <button class="btn btn-outline"><i class="fa-solid fa-arrow-left mr-2"></i> Leave Class</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6">
+                <!-- Video Section -->
+                <div style="grid-column: span 2;">
+                    <div class="video-container hover-scale" style="transition: transform 0.2s;">
+                        <!-- Mock Video Player -->
+                        <div style="position: absolute; top: 1rem; right: 1rem; background: rgba(0,0,0,0.5); padding: 0.25rem 0.5rem; border-radius: 4px; color: white; font-size: 0.8rem;">
+                            <i class="fa-solid fa-eye"></i> 142 watching
+                        </div>
+                        <i class="fa-solid fa-play-circle hover-scale text-inverse"></i>
+                    </div>
+
+                    <div class="card p-6" style="padding: 1.5rem;">
+                        <h3 class="text-xl mb-4">Session Notes</h3>
+                        <p class="text-sm text-light mb-2">Today we will be focusing on the rules of <strong>Idgham</strong> (Assimilation).</p>
+                        <ul class="text-sm text-light list-disc pl-5">
+                            <li>Idgham with Ghunnah</li>
+                            <li>Idgham without Ghunnah</li>
+                            <li>Exceptions in the Quran</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chat & Q&A Section -->
+                <div>
+                    <div class="chat-box">
+                        <div style="padding: 1rem; border-bottom: 1px solid #E5E7EB; background: rgba(18, 74, 59, 0.05);">
+                            <h4 class="font-bold"><i class="fa-solid fa-comments text-primary mr-2"></i> Live Q&A</h4>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="mb-4">
+                                <span class="font-bold text-sm">Aisha T.</span> <span class="text-xs text-light">10:02 AM</span>
+                                <p class="text-sm bg-light p-2 rounded" style="background: var(--color-background); border-radius: 4px;">Assalamu alaikum everyone!</p>
+                            </div>
+                            <div class="mb-4">
+                                <span class="font-bold text-sm text-primary">Sheikh Omar</span> <span class="text-xs text-light">10:05 AM</span>
+                                <p class="text-sm bg-light p-2 rounded" style="background: rgba(18,74,59,0.1); border-radius: 4px;">Wa alaikum assalam. Please turn to page 45 in your textbook.</p>
+                            </div>
+                            <div class="mb-4">
+                                <span class="font-bold text-sm">John Doe</span> <span class="text-xs text-light">10:15 AM</span>
+                                <p class="text-sm bg-light p-2 rounded" style="background: var(--color-background); border-radius: 4px;">Can you repeat the rule for Idgham without Ghunnah?</p>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chat-input-field" class="form-control" placeholder="Ask a question..." style="border-radius: var(--radius-full);">
+                            <button class="btn btn-primary" style="border-radius: 50%; width: 40px; height: 40px; padding: 0;" onclick="sendMessage()">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.sidebar-link').forEach(link => link.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            // Mock functionality for switching tabs
+            if (tab !== 'classroom') {
+                document.getElementById('main-content').innerHTML = `
+                    <div style="display:flex; height: 100%; align-items:center; justify-content:center; flex-direction:column; color: var(--color-text-light);">
+                        <i class="fa-solid fa-tools fa-3x mb-4"></i>
+                        <h2 class="text-2xl">${tab.charAt(0).toUpperCase() + tab.slice(1)} view coming soon!</h2>
+                    </div>
+                `;
+            } else {
+                location.reload(); // Quick hack to reload the mock classroom view
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input-field');
+            const messages = document.getElementById('chat-messages');
+            if (input.value.trim() !== '') {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'mb-4 animate-fade-in';
+                msgDiv.innerHTML = `
+                    <span class="font-bold text-sm">John Doe</span> <span class="text-xs text-light">Just now</span>
+                    <p class="text-sm p-2 rounded" style="background: var(--color-background); border-radius: 4px;">${input.value}</p>
+                `;
+                messages.appendChild(msgDiv);
+                messages.scrollTop = messages.scrollHeight;
+                input.value = '';
+            }
+        }
+
+        document.getElementById('chat-input-field').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Quran Academy</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .faq-item {
+            border-bottom: 1px solid #E5E7EB;
+            padding: 1.5rem 0;
+            cursor: pointer;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: var(--color-primary-dark);
+        }
+        .faq-answer {
+            margin-top: 1rem;
+            color: var(--color-text-light);
+            display: none;
+            line-height: 1.6;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        .faq-item.active .fa-chevron-down {
+            transform: rotate(180deg);
+            transition: transform var(--transition-fast);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-book-quran"></i> Quran Academy
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+                <li><a href="instructors.html" class="nav-link">Instructors</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <div class="lang-switcher text-sm" onclick="toggleLanguage()">
+                    <i class="fa-solid fa-globe"></i> <span id="current-lang">EN</span>
+                </div>
+                <div class="nav-links">
+                    <a href="login.html" class="btn btn-outline">Log In</a>
+                    <a href="register.html" class="btn btn-primary">Enroll Now</a>
+                </div>
+                <button class="mobile-menu-btn text-primary">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-16" style="background-color: var(--color-primary-dark); color: white;">
+        <div class="container text-center">
+            <h1 class="text-5xl font-serif mb-4 text-inverse">Get in Touch</h1>
+            <p class="text-lg text-secondary-light max-w-2xl mx-auto" style="max-width: 600px; margin: 0 auto;">We're here to help you on your Quranic journey. Reach out with any questions or concerns.</p>
+        </div>
+    </section>
+
+    <!-- Contact & FAQ Section -->
+    <section class="py-24">
+        <div class="container grid grid-cols-2 gap-12 md-flex-col">
+            
+            <!-- Contact Form -->
+            <div>
+                <h2 class="text-3xl font-serif mb-6 text-primary">Send us a Message</h2>
+                <div class="card p-8" style="padding: 2rem;">
+                    <form onsubmit="event.preventDefault(); showToast('Message sent successfully! We will get back to you soon.'); this.reset();">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="form-group mb-0">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control" required placeholder="John">
+                            </div>
+                            <div class="form-group mb-0">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control" required placeholder="Doe">
+                            </div>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group mb-4">
+                            <label class="form-label">Subject</label>
+                            <select class="form-control">
+                                <option>General Inquiry</option>
+                                <option>Course Registration</option>
+                                <option>Technical Support</option>
+                                <option>Billing Issue</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-6">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="5" required placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mt-8">
+                    <div class="card p-4 text-center" style="padding: 1.5rem;">
+                        <i class="fa-solid fa-phone text-2xl text-secondary mb-2"></i>
+                        <h4 class="font-bold mb-1">Call Us</h4>
+                        <p class="text-sm text-light">+1 (555) 123-4567</p>
+                    </div>
+                    <div class="card p-4 text-center" style="padding: 1.5rem;">
+                        <i class="fa-solid fa-envelope text-2xl text-secondary mb-2"></i>
+                        <h4 class="font-bold mb-1">Email Us</h4>
+                        <p class="text-sm text-light">support@quranacademy.example</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQs -->
+            <div id="faq">
+                <h2 class="text-3xl font-serif mb-6 text-primary">Frequently Asked Questions</h2>
+                
+                <div class="faq-container">
+                    <div class="faq-item" onclick="this.classList.toggle('active')">
+                        <div class="faq-question">
+                            <span>Do I need prior knowledge of Arabic?</span>
+                            <i class="fa-solid fa-chevron-down text-light"></i>
+                        </div>
+                        <div class="faq-answer">
+                            No! We offer courses for all levels. Absolute beginners can start with our "Quran Reading Basics" (Noorani Qaida) course, which teaches the Arabic alphabet from scratch.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" onclick="this.classList.toggle('active')">
+                        <div class="faq-question">
+                            <span>How do the live classes work?</span>
+                            <i class="fa-solid fa-chevron-down text-light"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Live classes are conducted via our integrated video platform. Once enrolled, you will see a schedule on your dashboard. Simply click "Join Class" at the scheduled time to interact with your instructor and peers.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" onclick="this.classList.toggle('active')">
+                        <div class="faq-question">
+                            <span>What if I miss a live class?</span>
+                            <i class="fa-solid fa-chevron-down text-light"></i>
+                        </div>
+                        <div class="faq-answer">
+                            All live sessions are recorded and automatically uploaded to your student dashboard within 24 hours. You can review them anytime as long as your subscription is active.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" onclick="this.classList.toggle('active')">
+                        <div class="faq-question">
+                            <span>Can I cancel my subscription?</span>
+                            <i class="fa-solid fa-chevron-down text-light"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes, you can cancel your monthly subscription at any time through your dashboard settings. There are no cancellation fees. We also offer a 7-day money-back guarantee for new enrollments.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" onclick="this.classList.toggle('active')">
+                        <div class="faq-question">
+                            <span>Do you provide certificates?</span>
+                            <i class="fa-solid fa-chevron-down text-light"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Yes! Upon successful completion of a course and passing the final assessment, you will receive a verifiable digital certificate. For advanced recitation courses, students may earn a formal Ijazah.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="text-sm" style="color: rgba(255,255,255,0.7);">&copy; 2026 Quran Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

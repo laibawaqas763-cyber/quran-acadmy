@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration & Enrollment | Quran Academy</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .payment-method {
+            border: 2px solid #E5E7EB;
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .payment-method.active {
+            border-color: var(--color-primary);
+            background-color: rgba(18, 74, 59, 0.05);
+        }
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #E5E7EB;
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .step.active {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        .step-line {
+            flex-grow: 1;
+            height: 2px;
+            background-color: #E5E7EB;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-book-quran"></i> Quran Academy
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="courses.html" class="nav-link">Courses</a></li>
+                <li><a href="instructors.html" class="nav-link">Instructors</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Registration Content -->
+    <section class="py-16 bg-light" style="background-color: var(--color-background); min-height: calc(100vh - 80px);">
+        <div class="container" style="max-width: 800px;">
+            <div class="card p-8" style="padding: 2rem;">
+                <h1 class="text-3xl font-serif mb-6 text-center">Course Registration</h1>
+                
+                <div class="step-indicator">
+                    <div class="step active">1</div>
+                    <div class="step-line"></div>
+                    <div class="step">2</div>
+                    <div class="step-line"></div>
+                    <div class="step">3</div>
+                </div>
+
+                <form id="registrationForm" onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
+                    <!-- Step 1: Account Info -->
+                    <div id="step-1">
+                        <h2 class="text-xl mb-4">Account Information</h2>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control" required placeholder="John">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control" required placeholder="Doe">
+                            </div>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group mb-6">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" required placeholder="Create a password">
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next: Course Selection <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Course Selection -->
+                    <div id="step-2" style="display: none;">
+                        <h2 class="text-xl mb-4">Select Course</h2>
+                        <div class="form-group mb-4">
+                            <label class="form-label">Course to Enroll</label>
+                            <select class="form-control" id="course-select">
+                                <option value="basics">Quran Reading Basics ($49/mo)</option>
+                                <option value="tajweed" selected>Tajweed Intensive ($69/mo)</option>
+                                <option value="hifz">Hifz Program ($75/mo)</option>
+                                <option value="arabic">Quranic Arabic ($89/mo)</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-6">
+                            <label class="form-label">Preferred Format</label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2">
+                                    <input type="radio" name="format" checked> Live Online Classes
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="radio" name="format"> Pre-recorded Videos (Self-paced)
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex justify-between">
+                            <button type="button" class="btn btn-outline" onclick="nextStep(1)">Back</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next: Payment <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Payment -->
+                    <div id="step-3" style="display: none;">
+                        <h2 class="text-xl mb-4">Payment Information</h2>
+                        
+                        <div class="mb-6">
+                            <p class="font-bold mb-2">Total Due: <span class="text-primary text-xl" id="total-price">$69.00</span> / month</p>
+                            <p class="text-sm text-light">Cancel anytime. 7-day money-back guarantee.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="payment-method active" onclick="selectPayment(this)">
+                                <i class="fa-regular fa-credit-card fa-2x mb-2 text-primary"></i>
+                                <h4 class="font-bold">Credit Card</h4>
+                            </div>
+                            <div class="payment-method" onclick="selectPayment(this)">
+                                <i class="fa-brands fa-paypal fa-2x mb-2" style="color: #00457C;"></i>
+                                <h4 class="font-bold">PayPal</h4>
+                            </div>
+                        </div>
+
+                        <div id="cc-info">
+                            <div class="form-group mb-4">
+                                <label class="form-label">Card Number</label>
+                                <input type="text" class="form-control" placeholder="0000 0000 0000 0000">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="form-group">
+                                    <label class="form-label">Expiry Date</label>
+                                    <input type="text" class="form-control" placeholder="MM/YY">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">CVC</label>
+                                    <input type="text" class="form-control" placeholder="123">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <button type="button" class="btn btn-outline" onclick="nextStep(2)">Back</button>
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-lock mr-2"></i> Complete Enrollment</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function nextStep(stepNumber) {
+            document.getElementById('step-1').style.display = 'none';
+            document.getElementById('step-2').style.display = 'none';
+            document.getElementById('step-3').style.display = 'none';
+            
+            document.getElementById(`step-${stepNumber}`).style.display = 'block';
+
+            const steps = document.querySelectorAll('.step');
+            steps.forEach((step, index) => {
+                if (index < stepNumber) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+
+            // Update price if on step 3
+            if (stepNumber === 3) {
+                const select = document.getElementById('course-select');
+                const text = select.options[select.selectedIndex].text;
+                const match = text.match(/\$(\d+)/);
+                if (match) {
+                    document.getElementById('total-price').innerText = `$${match[1]}.00`;
+                }
+            }
+        }
+
+        function selectPayment(el) {
+            document.querySelectorAll('.payment-method').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            
+            if (el.innerText.includes('PayPal')) {
+                document.getElementById('cc-info').style.display = 'none';
+            } else {
+                document.getElementById('cc-info').style.display = 'block';
+            }
+        }
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>
